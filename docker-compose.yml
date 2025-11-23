@@ -1,0 +1,16 @@
+version: "3.8"
+
+services:
+  # Serviço 1: Site Estático com Imagem Customizada (Nginx)
+  meu-site-nginx:
+    build: . # Constrói a imagem usando o Dockerfile na pasta atual
+    container_name: container-site
+    ports:
+      - "8080:80" # Mapeia porta 8080 do seu PC para a 80 do container
+
+  # Serviço 2: Segundo Container (Usaremos Apache/httpd como exemplo de app simples)
+  segundo-app:
+    image: httpd:alpine # Baixa uma imagem pronta do Apache (servidor HTTP simples)
+    container_name: container-app
+    ports:
+      - "8081:80" # Mapeia porta 8081 do seu PC para a 80 do container
